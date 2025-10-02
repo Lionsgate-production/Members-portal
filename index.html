@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Lions Gate VIP Portal - Joan Luiser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#d4291c', dark: '#a11f15', light: '#f04a3e' },
+                        gold: { DEFAULT: '#ffc107', dark: '#cc9a06', light: '#ffcd38' },
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'fade-in': 'fade-in 0.8s ease-out',
+                        'neon-glow': 'neon-glow 3s ease-in-out infinite',
+                        'rotate-slow': 'rotate-slow 20s linear infinite',
+                        'gradient-shift': 'gradient-shift 8s ease-in-out infinite',
+                        'ticker': 'ticker 120s linear infinite',
+                        'bounce-gentle': 'bounce-gentle 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+                        glow: { '0%, 100%': { boxShadow: '0 0 20px rgba(255, 193, 7, 0.4)' }, '50%': { boxShadow: '0 0 40px rgba(255, 193, 7, 0.8)' } },
+                        'slide-up': { '0%': { transform: 'translateY(30px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        'fade-in': { '0%': { opacity: '0', transform: 'scale(0.95)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+                        'neon-glow': { '0%, 100%': { boxShadow: '0 0 5px currentColor, 0 0 15px currentColor' }, '50%': { boxShadow: '0 0 10px currentColor, 0 0 20px currentColor' }, '100%': { boxShadow: '0 0 5px currentColor, 0 0 10px currentColor' } },
+                        'rotate-slow': { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
+                        'gradient-shift': { '0%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' }, '100%': { backgroundPosition: '0% 50%' } },
+                        'ticker': { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(-100%)' } },
+                        'bounce-gentle': { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-5px)' } },
+                        'shimmer': { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        :root { --toast-translate: 100%; }
+        * { -webkit-tap-highlight-color: transparent; user-select: none; }
+        input, textarea { user-select: text; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%; 
+            animation: gradient-shift 15s ease infinite;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(212, 41, 28, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(138, 43, 226, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .dark body { 
+            background: linear-gradient(-45deg, #0f0f23, #1a1a2e, #16213e, #0f3460); 
+            background-size: 400% 400%; 
+            animation: gradient-shift 15s ease infinite; 
+        }
+        
+        .glassmorphism { 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark .glassmorphism { 
+            background: rgba(20, 20, 20, 0.6); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        
+        .news-ticker { 
+            background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #9932cc); 
+            background-size: 400% 100%; 
+            animation: gradient-shift 4s ease infinite; 
+            color: white; 
+            font-weight: bold; 
+            padding: 12px 0; 
+            white-space: nowrap; 
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .ticker-content { 
+            display: inline-block; 
+            animation: ticker 120s linear infinite; 
+            padding-left: 100%; 
+            font-size: 14px;
+        }
+        
+        .modal { 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: opacity 0.3s ease, visibility 0.3s ease; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            z-index: 1000; 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+        }
+        
+        .modal.active { opacity: 1; visibility: visible; }
+        
+        .modal-content { 
+            transform: scale(0.9) translateY(20px); 
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; 
+        }
+        
+        .modal.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
+        
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; }
+        
+        .loading-spinner { 
+            display: inline-block; 
+            width: 20px; 
+            height: 20px; 
+            border: 3px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 50%; 
+            border-top-color: white; 
+            animation: spin 1s ease-in-out infinite; 
+        }
+        
+        .volunteer-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .volunteer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .shimmer-effect {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-gradient-to-br from-primary to-primary-dark z-[9999] flex items-center justify-center">
+        <div class="text-center text-white">
+            <div class="loading-spinner mb-4"></div>
+            <p class="text-lg font-semibold animate-pulse">Loading VIP Portal...</p>
+        </div>
+    </div>
+
+    <!-- Enhanced News Ticker -->
+    <div id="news-ticker" class="news-ticker">
+        <div class="ticker-content" id="ticker-text">
+            🎬 Welcome to Lions Gate VIP Portal, Joan! &nbsp;&nbsp;&nbsp; 🚀 John Wick: Chapter 5 - Coming March 2025! &nbsp;&nbsp;&nbsp; 🌟 Exclusive VIP screening of "Ballerina" this February &nbsp;&nbsp;&nbsp; 🎭 Keanu Reeves Live Q&A - February 15th, 2025 &nbsp;&nbsp;&nbsp; 🎯 Support Keanu's cancer research - Make a difference today &nbsp;&nbsp;&nbsp; 📺 Lions Gate announces 15 new blockbusters for 2025 &nbsp;&nbsp;&nbsp; 🏆 VIP members get 50% off Universal Studios passes &nbsp;&nbsp;&nbsp; 💎 Your account expires in 6 days - Reactivate now! &nbsp;&nbsp;&nbsp; 🔥 New Continental Hotel series premiering this summer &nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="min-h-screen text-white opacity-0 transition-opacity duration-500">
+        <!-- Header -->
+        <header class="bg-white/10 dark:bg-black/20 backdrop-blur-lg shadow-lg sticky top-0 z-40 border-b border-white/10">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 mr-3 rounded-full overflow-hidden border-2 border-gold animate-glow">
+                            <img src="https://pfst.cf2.poecdn.net/base/image/79a9e1287584e80e373ea1a79482547e0afea7f419240caff0c6e4f86ec4d572?w=1358&h=1428" alt="Joan Luiser" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white" data-app-value="memberName">Joan Luiser</h1>
+                            <div class="flex items-center space-x-2">
+                                <div id="disney-badge" class="points-badge text-xs bg-blue-500/80 text-white animate-pulse hidden">🏰 DISNEY VIP</div>
+                                <div class="security-badge bg-green-500/80 text-white text-xs px-2 py-1 rounded">SECURE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button id="contact-support-btn" aria-label="Contact Support" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all min-h-[44px] min-w-[44px] flex items-center justify-center relative animate-bounce-gentle">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white/5 dark:bg-black/10 backdrop-blur-sm border-b border-white/10">
+            <div class="container mx-auto px-4">
+                <div class="flex space-x-6 overflow-x-auto">
+                    <button class="nav-btn py-3 px-4 text-white border-b-2 border-gold transition-all whitespace-nowrap" data-page="dashboard">
+                        🏠 Dashboard
+                    </button>
+                    <button class="nav-btn py-3 px-4 text-white border-b-2 border-transparent hover:border-gold transition-all whitespace-nowrap" data-page="security">
+                        🔒 Security Center
+                    </button>
+                    <button class="nav-btn py-3 px-4 text-white border-b-2 border-transparent hover:border-gold transition-all whitespace-nowrap" data-page="volunteer">
+                        ❤️ Volunteer Hub
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content Container -->
+        <main id="page-content" class="container mx-auto px-4 py-6">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+                <!-- Disney Land Experience Banner -->
+                <section class="mb-8 glassmorphism rounded-2xl p-6 border-2 border-blue-500/80 animate-pulse-slow bg-gradient-to-r from-blue-900/30 to-purple-900/30">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://pfst.cf2.poecdn.net/base/image/940f661ba8fdc3dbc56148407f2648031337fe9fd44521c1b90d4ad053de426a?w=275&h=183" alt="Disney Experience" class="w-20 h-20 rounded-xl object-cover">
+                            <div>
+                                <h2 class="text-2xl font-bold text-white mb-1">🏰 Exclusive Disney Land VIP Experience</h2>
+                                <p class="text-blue-300 font-semibold text-lg">Meet Your Favorite Hollywood Stars!</p>
+                                <p class="text-white/80 mt-1">Experience the thrill, adventure, and create unforgettable memories with celebrity meet & greets.</p>
+                            </div>
+                        </div>
+                        <button id="learn-more-disney-btn" class="btn-primary bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 w-full md:w-auto px-8 py-3 rounded-xl text-lg font-semibold flex-shrink-0 animate-glow">
+                            ✨ Learn More
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Family Enrollment Section -->
+                <section class="mb-8 glassmorphism rounded-2xl p-6 border-l-4 border-gold">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                        👨‍👩‍👧‍👦 Disney Land Experience - Family Enrollment
+                    </h3>
+                    <div class="bg-white/5 rounded-xl p-4 mb-4">
+                        <p class="text-white/80 mb-4">You have been invited to join the exclusive Disney Land VIP Experience with your family members!</p>
+                        <div class="grid md:grid-cols-3 gap-4 mb-4">
+                            <div class="bg-green-500/20 border border-green-500/50 rounded-lg p-3 text-center">
+                                <div class="w-12 h-12 bg-green-500 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                    <span class="text-white font-bold">JL</span>
+                                </div>
+                                <h4 class="font-bold text-white">Joan Luiser</h4>
+                                <p class="text-green-300 text-sm">Primary Guest ✓</p>
+                            </div>
+                            <div class="bg-blue-500/20 border border-blue-500/50 rounded-lg p-3 text-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                    <span class="text-white font-bold">AH</span>
+                                </div>
+                                <h4 class="font-bold text-white">Abigail Brooklyn Himes</h4>
+                                <p class="text-blue-300 text-sm">Family Member</p>
+                            </div>
+                            <div class="bg-purple-500/20 border border-purple-500/50 rounded-lg p-3 text-center">
+                                <div class="w-12 h-12 bg-purple-500 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                    <span class="text-white font-bold">SL</span>
+                                </div>
+                                <h4 class="font-bold text-white">Steven Thomas Luiser</h4>
+                                <p class="text-purple-300 text-sm">Family Member</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button id="accept-disney-btn" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-3 px-6 rounded-xl transition-all">
+                                ✅ Accept Invitation
+                            </button>
+                            <button id="decline-disney-btn" class="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-3 px-6 rounded-xl transition-all">
+                                ❌ Decline Invitation
+                            </button>
+                        </div>
+                    </div>
+                    <div id="family-status" class="hidden bg-green-500/10 border border-green-500/50 rounded-xl p-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-green-400 text-2xl">🎉</div>
+                            <div>
+                                <h4 class="font-bold text-green-300">Family Successfully Added!</h4>
+                                <p class="text-green-200 text-sm">Abigail Brooklyn Himes and Steven Thomas Luiser have been confirmed for the Disney Land Experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Main Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column: Profile & Card -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <!-- Profile Section -->
+                        <section id="profile-section" class="glassmorphism rounded-2xl p-6">
+                             <div class="flex flex-col items-center text-center">
+                                <div class="relative w-32 h-32 mb-4">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-gold via-primary to-gold rounded-full animate-rotate-slow opacity-30"></div>
+                                    <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-gold">
+                                        <img src="https://pfst.cf2.poecdn.net/base/image/79a9e1287584e80e373ea1a79482547e0afea7f419240caff0c6e4f86ec4d572?w=1358&h=1428" alt="Joan Luiser" class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                                <h2 class="text-2xl font-bold text-white mb-2" data-app-value="memberName">Joan Luiser</h2>
+                                <p class="text-white/70 mb-3">Member ID: <span class="font-mono text-gold" data-app-value="memberId">JL-1408-LG</span></p>
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4 animate-glow">
+                                    🌟 VIP DOUBLE STAR 🌟
+                                </div>
+                                <div class="w-full glassmorphism rounded-xl p-4 grid grid-cols-2 gap-4 text-center">
+                                    <div>
+                                        <div class="text-2xl font-bold text-green-400">0</div>
+                                        <div class="text-white/60 text-sm">Events</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-2xl font-bold text-purple-400">0</div>
+                                        <div class="text-white/60 text-sm">Badges</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Member Card Section -->
+                        <section id="membership-card-section" class="glassmorphism rounded-2xl p-6">
+                            <h3 class="text-2xl font-bold text-white mb-4 text-center">Digital Membership Card</h3>
+                            <div class="max-w-md mx-auto animate-float">
+                                <div class="membership-card p-2 bg-black/50 rounded-2xl">
+                                     <div class="p-5 bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl relative overflow-hidden border border-white/10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="text-2xl font-bold text-white"><span class="text-primary">LIONS</span><span class="text-gold">GATE</span></div>
+                                            <div class="text-xs text-white/70 text-right"><div class="text-gold font-bold">VIP DOUBLE STAR</div></div>
+                                        </div>
+                                        <div class="flex items-center space-x-4 mb-5">
+                                            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-gold flex-shrink-0">
+                                                <img src="https://pfst.cf2.poecdn.net/base/image/79a9e1287584e80e373ea1a79482547e0afea7f419240caff0c6e4f86ec4d572?w=1358&h=1428" alt="Joan Luiser" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <h3 class="font-bold text-lg text-white" data-app-value="memberName">Joan Luiser</h3>
+                                                <p class="text-sm text-white/70 font-mono" data-app-value="memberId">JL-1408-LG</p>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                                            <div><div class="text-white/60">Status</div><div id="card-status" class="font-bold text-green-400">VALID</div></div>
+                                            <div><div class="text-white/60">Member Since</div><div class="font-bold text-white">2023</div></div>
+                                        </div>
+                                        <div class="border-t border-white/20 pt-3 flex justify-between items-center">
+                                            <div class="text-xs text-white/60">VIP Portal</div>
+                                            <div id="qr-code-small" class="w-8 h-8 bg-white rounded p-0.5"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="download-card-btn" class="w-full mt-6 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shimmer-effect">
+                                Download VIP Card
+                            </button>
+                        </section>
+                    </div>
+
+                    <!-- Right Column: Live Feed -->
+                    <div class="lg:col-span-2">
+                        <section id="live-updates-section" class="glassmorphism rounded-2xl p-6 h-full">
+                            <h3 class="text-2xl font-bold text-white mb-4">📺 Live Updates</h3>
+                            <div id="live-feed-container" class="space-y-4 max-h-[1200px] overflow-y-auto pr-2">
+                                <!-- Live feed items will be injected here by JavaScript -->
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Page -->
+            <div id="security-page" class="page-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-white mb-2">🔒 Security Center</h2>
+                    <p class="text-white/70">Advanced protection for your VIP account and community safety</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                     <div class="glassmorphism rounded-xl p-6">
+                        <h4 class="text-lg font-bold text-white mb-2">Fraud Protection</h4>
+                        <p class="text-white/80 text-sm mb-3">AI monitoring detects and prevents unauthorized activities. Reactivate your account to ensure full protection.</p>
+                        <div class="text-green-400/70 text-sm">✓ Real-time Monitoring<br/>✓ Identity Verification</div>
+                    </div>
+                     <div class="glassmorphism rounded-xl p-6">
+                        <h4 class="text-lg font-bold text-white mb-2">Report Suspicious Activity</h4>
+                        <p class="text-white/80 text-sm mb-3">See something suspicious? Help keep our community safe by reporting it to our team.</p>
+                        <button id="report-fraud-btn" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-2 px-4 rounded-lg">Report Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Hub Page -->
+            <div id="volunteer-page" class="page-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-white mb-2">❤️ Volunteer Hub</h2>
+                    <p class="text-white/70">Join Keanu Reeves in making a difference through charitable initiatives</p>
+                </div>
+
+                <!-- Featured Initiative -->
+                <section class="mb-8 glassmorphism rounded-2xl p-6 border-l-4 border-gold">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop" alt="Cancer Research Lab" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">🧬 Keanu's Cancer Research Foundation</h3>
+                            <p class="text-gold text-sm">Featured Initiative</p>
+                        </div>
+                    </div>
+                    <p class="text-white/80 mb-4">
+                        Join Keanu Reeves in funding groundbreaking cancer research. Your contribution helps fund critical studies 
+                        that bring hope to patients and families worldwide. Every donation, no matter the size, makes a real difference.
+                    </p>
+                    <button id="donate-cancer-btn" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white font-bold py-3 px-6 rounded-xl transition-all">
+                        💝 Support Cancer Research
+                    </button>
+                </section>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Children's Orphanage -->
+                    <div class="volunteer-card rounded-xl p-6">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=400&fit=crop" alt="Children at orphanage" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-white mb-2">🏠 Children's Sanctuary</h4>
+                        <p class="text-white/80 text-sm mb-4">
+                            Support Keanu's orphanage initiative providing safe homes, education, and hope to children in need. 
+                            Your contribution provides meals, books, and caring support.
+                        </p>
+                        <div class="flex space-x-2">
+                            <button id="donate-orphanage-btn" class="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🎒 Donate
+                            </button>
+                            <button id="volunteer-orphanage-btn" class="flex-1 bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                👥 Volunteer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mental Health Support -->
+                    <div class="volunteer-card rounded-xl p-6">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop" alt="Mental health support" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-white mb-2">🧠 Mental Health Initiative</h4>
+                        <p class="text-white/80 text-sm mb-4">
+                            Join our mission to provide mental health resources and support to those in crisis. 
+                            Help us break the stigma and save lives through compassionate care.
+                        </p>
+                        <div class="flex space-x-2">
+                            <button id="donate-mental-btn" class="flex-1 bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🧡 Donate
+                            </button>
+                            <button id="volunteer-mental-btn" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🤝 Support
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Conservation -->
+                    <div class="volunteer-card rounded-xl p-6">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=400&fit=crop" alt="Forest conservation" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-white mb-2">🌲 Earth Guardians Project</h4>
+                        <p class="text-white/80 text-sm mb-4">
+                            Help preserve our planet's natural beauty. Support reforestation efforts and wildlife conservation 
+                            projects that protect endangered ecosystems for future generations.
+                        </p>
+                        <div class="flex space-x-2">
+                            <button id="donate-environment-btn" class="flex-1 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🌍 Donate
+                            </button>
+                            <button id="volunteer-environment-btn" class="flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🌱 Act
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Motorcycle Safety -->
+                    <div class="volunteer-card rounded-xl p-6">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop" alt="Motorcycle safety" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-white mb-2">🏍️ Ride Safe Foundation</h4>
+                        <p class="text-white/80 text-sm mb-4">
+                            Inspired by Keanu's love for motorcycles, this initiative promotes safe riding practices and 
+                            provides safety gear to riders who need it most.
+                        </p>
+                        <div class="flex space-x-2">
+                            <button id="donate-motorcycle-btn" class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🏍️ Donate
+                            </button>
+                            <button id="volunteer-motorcycle-btn" class="flex-1 bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold py-2 px-4 rounded-lg text-sm">
+                                🛡️ Educate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Stats -->
+                <section class="mt-8 glassmorphism rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-4 text-center">🌟 Together We've Made an Impact</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-gold">$2.1M</div>
+                            <div class="text-white/60 text-sm">Cancer Research Funded</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-blue-400">1,847</div>
+                            <div class="text-white/60 text-sm">Children Helped</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-green-400">12,093</div>
+                            <div class="text-white/60 text-sm">Trees Planted</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-400">892</div>
+                            <div class="text-white/60 text-sm">Lives Saved</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Upgrade Modal -->
+    <div id="upgrade-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-lg w-full mx-auto z-10 border-2 border-gold/50">
+                <div class="p-8 relative text-center">
+                    <div class="text-6xl mb-4 animate-bounce-gentle">🚀</div>
+                    <h3 id="upgrade-modal-title" class="text-2xl font-bold text-white">The VIP Portal Has Leveled Up!</h3>
+                    <p class="text-white/80 text-md mt-2 mb-6">
+                        Welcome to the new and improved Lions Gate VIP experience, <span class="font-bold" data-app-value="memberName"></span>.
+                    </p>
+                    <div class="space-y-4 text-left bg-white/5 rounded-xl p-4 mb-6">
+                         <div class="flex items-start space-x-3">
+                            <div class="text-gold text-xl mt-1">✓</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Your Digital ID Card</h4>
+                                <p class="text-sm text-white/70">Download your official, secure VIP membership card directly from your dashboard.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-3">
+                            <div class="text-gold text-xl mt-1">✓</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Enhanced Security</h4>
+                                <p class="text-sm text-white/70">Your account is now protected by our latest security protocols and real-time monitoring.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="text-gold text-xl mt-1">✓</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Volunteer Hub</h4>
+                                <p class="text-sm text-white/70">Join Keanu's charitable initiatives and make a real difference in the world.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button data-close-modal class="w-full btn-primary py-3 px-6 rounded-xl text-lg font-semibold bg-gold hover:bg-gold-dark shimmer-effect">
+                        Explore the New Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification Modal -->
+    <div id="success-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-md w-full mx-auto z-10 border-2 border-green-500/50">
+                <div class="p-6 text-center">
+                    <div class="text-5xl mb-4 animate-bounce">✅</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Success!</h3>
+                    <p class="text-white/80 text-sm mb-4" id="success-message">Your request has been processed successfully.</p>
+                    <button data-close-modal class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-md w-full mx-auto z-10 border-2 border-red-500/50">
+                <div class="p-6 text-center">
+                    <div class="text-5xl mb-4 animate-pulse">❌</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Oops!</h3>
+                    <p class="text-white/80 text-sm mb-4" id="error-message">Something went wrong. Please try again.</p>
+                    <button data-close-modal class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Status Modal -->
+    <div id="account-status-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-lg w-full mx-auto z-10 border-2 border-red-500/80">
+                <div class="p-8 relative">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4 animate-pulse">⚠️</div>
+                        <h3 class="text-2xl font-bold text-white">Account Status Alert</h3>
+                    </div>
+                    <div class="bg-red-500/10 border border-red-500/50 rounded-xl p-4 mb-6">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-red-400 text-lg mt-1">🚨</div>
+                            <div>
+                                <h4 class="font-semibold text-white">VIP Access Suspended</h4>
+                                <p class="text-red-200 text-sm mt-1">Your account requires immediate reactivation to restore full VIP benefits including:</p>
+                                <ul class="text-red-200 text-sm mt-2 space-y-1">
+                                    <li>• Exclusive movie screenings</li>
+                                    <li>• VIP event access</li>
+                                    <li>• Premium customer support</li>
+                                    <li>• Special merchandise offers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button id="reactivate-from-modal" class="flex-1 bg-gradient-to-r from-primary to-primary-dark text-white font-bold py-3 px-6 rounded-xl shimmer-effect">
+                            Reactivate Now
+                        </button>
+                        <button data-close-modal class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl">
+                            Later
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-sm w-full mx-auto z-10">
+                <div class="p-8 text-center">
+                    <div class="loading-spinner mb-4 mx-auto w-12 h-12 border-4"></div>
+                    <h3 class="text-lg font-bold text-white mb-2">Processing Request</h3>
+                    <p class="text-white/70 text-sm" id="loading-message">Please wait while we process your request...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Support Widget -->
+    <div id="chat-support" class="fixed bottom-6 right-6 z-50">
+        <div class="relative">
+            <button id="chat-toggle" class="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all animate-bounce-gentle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+            </button>
+            <div id="chat-widget" class="absolute bottom-16 right-0 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-2xl opacity-0 pointer-events-none transition-all duration-300 border border-gray-200 dark:border-gray-700">
+                <div class="p-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-t-lg">
+                    <h3 class="font-bold">VIP Support Assistant</h3>
+                    <p class="text-sm opacity-90">How can we help you today?</p>
+                </div>
+                <div class="p-4 space-y-3">
+                    <button class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="handleChatOption('account')">
+                        🔐 Account Issues
+                    </button>
+                    <button class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="handleChatOption('disney')">
+                        🏰 Disney Experience Info
+                    </button>
+                    <button class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="handleChatOption('volunteer')">
+                        ❤️ Volunteer Programs
+                    </button>
+                    <button class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="handleChatOption('general')">
+                        💬 General Support
+                    </button>
+                    <div class="border-t border-gray-200 dark:border-gray-600 pt-3">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
+                            For urgent matters, email us at<br>
+                            <a href="mailto:org.lionsgate@gmail.com" class="text-blue-500 font-semibold">org.lionsgate@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disney Family Confirmation Modal -->
+    <div id="disney-confirmation-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-md w-full mx-auto z-10 border-2 border-blue-500/50">
+                <div class="p-6 text-center">
+                    <div class="text-5xl mb-4 animate-bounce">🏰</div>
+                    <h3 class="text-xl font-bold text-white mb-2" id="disney-modal-title">Confirm Disney Experience</h3>
+                    <p class="text-white/80 text-sm mb-4" id="disney-modal-message">Please confirm your decision</p>
+                    <div class="flex gap-3">
+                        <button id="disney-modal-confirm" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg">
+                            Confirm
+                        </button>
+                        <button data-close-modal class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donation/Volunteer Form Modal -->
+    <div id="form-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-lg w-full mx-auto z-10 border-2 border-gold/50">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-4" id="form-modal-title">Submit Form</h3>
+                    <form id="submission-form" class="space-y-4">
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2">Full Name</label>
+                            <input type="text" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50" placeholder="Enter your full name" required>
+                        </div>
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2">Email</label>
+                            <input type="email" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50" placeholder="Enter your email" required>
+                        </div>
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2">Phone (Optional)</label>
+                            <input type="tel" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50" placeholder="Enter your phone number">
+                        </div>
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2">Additional Information</label>
+                            <textarea class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 h-24" placeholder="Tell us more about your interest..."></textarea>
+                        </div>
+                        <div class="flex gap-3">
+                            <button type="submit" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-3 px-6 rounded-xl">
+                                Submit
+                            </button>
+                            <button type="button" data-close-modal class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Code Modal -->
+    <div id="confirmation-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60" data-close-modal></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glassmorphism rounded-2xl shadow-2xl max-w-md w-full mx-auto z-10 border-2 border-green-500/50">
+                <div class="p-6 text-center">
+                    <div class="text-5xl mb-4 animate-bounce">✅</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Submission Successful!</h3>
+                    <p class="text-white/80 text-sm mb-4">Your confirmation code is:</p>
+                    <div class="bg-green-500/20 border border-green-500/50 rounded-xl p-4 mb-4">
+                        <div class="text-2xl font-mono font-bold text-green-300" id="confirmation-code">123456</div>
+                    </div>
+                    <p class="text-white/70 text-xs mb-4">Please screenshot this code and send it to our representative via email.</p>
+                    <button id="email-confirmation" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold py-2 px-4 rounded-lg mb-2">
+                        📧 Email Confirmation
+                    </button>
+                    <button data-close-modal class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2 max-w-sm"></div>
+
+    <script>
+        class AppState {
+            constructor() {
+                this.data = {
+                    isActivated: false,
+                    memberName: 'Joan Luiser',
+                    memberId: 'JL-1408-LG',
+                    status: 'VIP Double Star',
+                    memberSince: '2023',
+                };
+            }
+            get(key) { return this.data[key]; }
+            set(key, value) { this.data[key] = value; this.updateUI(); }
+            updateUI() {
+                document.querySelectorAll('[data-app-value]').forEach(el => {
+                    const key = el.getAttribute('data-app-value');
+                    if (this.data[key]) {
+                        el.textContent = this.data[key];
+                    }
+                });
+            }
+            
+            createMailtoLink(subject, body, recipient = 'erwinstoff0766@gmail.com') {
+                const memberInfo = `\n\n---\nMember Name: ${this.get('memberName')}\nMember ID: ${this.get('memberId')}\nStatus: ${this.get('status')}`;
+                const fullBody = encodeURIComponent(body + memberInfo);
+                const fullSubject = encodeURIComponent(subject);
+                window.location.href = `mailto:${recipient}?subject=${fullSubject}&body=${fullBody}`;
+            }
+
+            showModal(modal) {
+                if (!modal) return;
+                modal.classList.add('active');
+                modal.querySelector('[data-close-modal], button')?.focus();
+            }
+
+            hideModal(modal) {
+                if (!modal) return;
+                modal.classList.remove('active');
+            }
+        }
+
+        const appState = new AppState();
+
+        const liveFeedGenerator = {
+            topics: {
+                keanu: { 
+                    sources: ["Keanu_Updates", "DailyReeves", "NotKeanuReeves", "MatrixNews", "WickUniverse"], 
+                    templates: [
+                        "Spotted! Keanu Reeves enjoying a quiet coffee in downtown LA. Ever the humble star. 📸",
+                        "Rumor has it Keanu is already training for his next big role. Can't wait to see what it is! 🎬",
+                        "Throwback to Keanu's iconic role in The Matrix. A true legend of cinema. 🕶️",
+                        "Keanu was seen visiting a children's hospital today, bringing smiles to young patients. ❤️",
+                        "New interview: Keanu discusses his passion for motorcycle riding and safety awareness. 🏍️"
+                    ], 
+                    images: [
+                        "https://images.unsplash.com/photo-1494790108755-2616c738d95d?w=800",
+                        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800",
+                        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800",
+                        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800",
+                        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+                    ] 
+                },
+                johnwick: { 
+                    sources: ["TheHighTable", "WickFanClub_JW", "ContinentalInsider", "ActionCinema"], 
+                    templates: [
+                        "Just rewatched John Wick: Chapter 4. The action choreography is simply on another level. 🔥",
+                        "Breaking: A new 'John Wick' spin-off series is in early development at Lionsgate! 📺",
+                        "What's your favorite weapon from the John Wick universe? The pencil will always be iconic. ✏️",
+                        "Behind the scenes: The stunt team reveals secrets from the Continental Hotel sequences. 🏨",
+                        "Fan theory: Could we see a young John Wick prequel? The possibilities are endless! 🤔"
+                    ], 
+                    images: [
+                        "https://images.unsplash.com/photo-1594736797933-d0b71a6e6b8d?w=800",
+                        "https://images.unsplash.com/photo-1590212151007-3a53452174d8?w=800",
+                        "https://images.unsplash.com/photo-1542273917363-3b1817469a68?w=800",
+                        "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800",
+                        "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+                    ] 
+                },
+                ballerina: { 
+                    sources: ["Variety", "HollywoodReporter", "Deadline", "EntertainmentWeekly"], 
+                    templates: [
+                        "First look at Ana de Armas in 'Ballerina' has been released! The John Wick universe expands. 💃",
+                        "Insider info suggests Keanu Reeves will have a significant cameo in 'Ballerina'. 🎭",
+                        "'Ballerina' has officially wrapped filming. Post-production is now underway for a 2025 release. 🎬",
+                        "The choreography in 'Ballerina' promises to blend ballet with intense action sequences. 🩰",
+                        "Ana de Armas trained for months to master both ballet and combat for her role. 💪"
+                    ], 
+                    images: [
+                        "https://images.unsplash.com/photo-1528776583953-8869b158352b?w=800",
+                        "https://images.unsplash.com/photo-1508693495839-a9994c8b2c45?w=800",
+                        "https://images.unsplash.com/photo-1574681324272-9a5993a44302?w=800",
+                        "https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=800",
+                        "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800"
+                    ] 
+                },
+                lionsgate: { 
+                    sources: ["Lionsgate", "MovieNews", "BoxOfficeUpdates", "StudioInsider"], 
+                    templates: [
+                        "Lionsgate announces a strong slate for 2025, with several major franchises returning. 🦁",
+                        "Lionsgate stock (LGF.A) saw positive movement following recent project announcements. 📈",
+                        "We're committed to bringing the best cinematic experiences to our fans. Thank you! 🎭",
+                        "Behind the magic: How Lionsgate's VFX team creates movie worlds that feel real. ✨",
+                        "Exclusive: Lionsgate partners with streaming platforms for wider content reach. 📱"
+                    ], 
+                    images: [
+                        "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800",
+                        "https://images.unsplash.com/photo-1574267432553-8b4d18080e12?w=800",
+                        "https://images.unsplash.com/photo-1627483262268-9c2b5b2834b5?w=800",
+                        "https://images.unsplash.com/photo-1489599685346-a55d7b8d8f63?w=800",
+                        "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800"
+                    ] 
+                },
+                charity: {
+                    sources: ["CharityWatch", "KeanuCares", "HollywoodGives", "CelebPhilanthropy"],
+                    templates: [
+                        "Keanu's latest donation to cancer research reaches $500K milestone. Every contribution counts! 🧬",
+                        "Children's orphanage receives new playground equipment thanks to community support. 🎪",
+                        "Mental health awareness campaign launches with celebrity backing and grassroots support. 🧠",
+                        "Environmental project plants 1,000 trees this month with volunteer help. 🌳",
+                        "Motorcycle safety program provides free helmets to young riders. Stay safe out there! 🏍️"
+                    ],
+                    images: [
+                        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800",
+                        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800",
+                        "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800",
+                        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
+                        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+                    ]
+                }
+            },
+            getRandomElement(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+            generatePost() {
+                const topicKey = this.getRandomElement(Object.keys(this.topics));
+                const topic = this.topics[topicKey];
+                const timeOptions = ['2h ago', '5h ago', '8h ago', '12h ago', '1d ago', '2d ago'];
+                return { 
+                    source: this.getRandomElement(topic.sources), 
+                    text: this.getRandomElement(topic.templates), 
+                    image: this.getRandomElement(topic.images), 
+                    time: this.getRandomElement(timeOptions)
+                };
+            },
+            createPostElement(post) {
+                const el = document.createElement('div');
+                el.className = 'bg-white/5 rounded-lg p-4 animate-fade-in border border-white/10 hover:bg-white/10 transition-all';
+                el.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <img src="${post.image}" alt="Profile picture for ${post.source}" class="w-10 h-10 rounded-full mr-3 object-cover border-2 border-gold/30">
+                            <span class="text-gold font-bold text-sm">${post.source}</span>
+                        </div>
+                        <span class="text-white/60 text-xs">${post.time}</span>
+                    </div>
+                    <p class="text-white/90 text-sm mb-3 leading-relaxed">${post.text}</p>
+                    <img src="${post.image}" alt="Image related to the post" class="w-full h-48 object-cover rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/10">
+                        <div class="flex space-x-4 text-white/60 text-xs">
+                            <span class="flex items-center"><span class="mr-1">👍</span> ${Math.floor(Math.random() * 500) + 50}</span>
+                            <span class="flex items-center"><span class="mr-1">💬</span> ${Math.floor(Math.random() * 50) + 5}</span>
+                            <span class="flex items-center"><span class="mr-1">🔄</span> ${Math.floor(Math.random() * 100) + 10}</span>
+                        </div>
+                    </div>`;
+                return el;
+            },
+            start() {
+                const container = document.getElementById('live-feed-container');
+                if (!container) return;
+                
+                // Add initial posts
+                for (let i = 0; i < 12; i++) {
+                    const post = this.generatePost();
+                    const postElement = this.createPostElement(post);
+                    container.appendChild(postElement);
+                }
+                
+                // Update every 24 hours (86400000 ms)
+                setInterval(() => {
+                    const post = this.generatePost();
+                    const postElement = this.createPostElement(post);
+                    container.prepend(postElement);
+                    if (container.children.length > 20) container.lastChild.remove();
+                }, 86400000);
+            }
+        };
+
+        // Enhanced ticker with random content updates
+        const tickerManager = {
+            messages: [
+                "🎬 Welcome to Lions Gate VIP Portal, Joan! Your exclusive access to Hollywood magic awaits",
+                "🚀 John Wick: Chapter 5 - Coming March 2025! Get ready for the most epic conclusion yet",
+                "🌟 Exclusive VIP screening of 'Ballerina' this February - Members get first access",
+                "🎭 Keanu Reeves Live Q&A - February 15th, 2025 - Submit your questions now",
+                "🎯 Support Keanu's cancer research - Make a difference today with your contribution",
+                "📺 Lions Gate announces 15 new blockbusters for 2025 - The future of cinema is here",
+                "🏆 VIP members get 50% off Universal Studios passes - Book your adventure now",
+                "💎 Your account expires in 6 days - Reactivate now to keep your VIP benefits",
+                "🔥 New Continental Hotel series premiering this summer - John Wick universe expands",
+                "🎪 Join the volunteer hub - Help Keanu's charitable initiatives change lives",
+                "⚡ Breaking: Matrix 5 in early development - The saga continues",
+                "🎸 BRZRKR comic series gets Netflix adaptation - Keanu's creation comes to life",
+                "🏍️ Arch Motorcycle reveals new 2025 models - Keanu's passion project thrives",
+                "🎭 Constantine 2 officially announced - Keanu returns to battle demons",
+                "🌍 Earth Day initiative: Lions Gate goes carbon neutral by 2025"
+            ],
+            
+            init() {
+                this.updateTicker();
+                // Update ticker content every 30 seconds
+                setInterval(() => this.updateTicker(), 30000);
+            },
+            
+            updateTicker() {
+                const tickerElement = document.getElementById('ticker-text');
+                if (!tickerElement) return;
+                
+                // Shuffle messages and pick 5 random ones
+                const shuffled = [...this.messages].sort(() => 0.5 - Math.random());
+                const selectedMessages = shuffled.slice(0, 5);
+                
+                tickerElement.innerHTML = selectedMessages.map(msg => `&nbsp;&nbsp;&nbsp;&nbsp;${msg}`).join('');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            appState.updateUI();
+            tickerManager.init();
+            
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetPageId = btn.dataset.page + '-page';
+                    document.querySelectorAll('.nav-btn').forEach(b => {
+                        b.classList.remove('border-gold');
+                        b.classList.add('border-transparent');
+                    });
+                    btn.classList.add('border-gold');
+                    btn.classList.remove('border-transparent');
+                    document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+                    document.getElementById(targetPageId)?.classList.remove('hidden');
+                });
+            });
+
+            // Main action buttons
+            document.getElementById('reactivate-now-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('URGENT: VIP Account Reactivation Request', 'Hello Support Team,\n\nPlease reactivate my VIP account immediately. My portal indicates that my access is about to expire, and I would like to restore my full benefits without delay.\n\nI understand the importance of maintaining my VIP status and am ready to complete any necessary steps for reactivation.\n\nThank you for your prompt assistance.');
+            });
+            
+            document.getElementById('contact-support-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('VIP Portal Support Inquiry', 'Hello Support Team,\n\nI have a question regarding my VIP account and would appreciate your assistance.\n\nPlease let me know the best way to proceed.\n\nThank you for your time.');
+            });
+
+            document.getElementById('report-fraud-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('SECURITY ALERT: Suspicious Activity Report', 'Hello Security Team,\n\nI would like to report suspicious activity that I have observed. Please find the details below:\n\n[PLEASE DESCRIBE THE INCIDENT HERE]\n\nI believe this requires immediate attention to protect our community.\n\nThank you for keeping us safe.');
+            });
+
+            // Volunteer Hub buttons
+            document.getElementById('donate-cancer-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🧬 Cancer Research Donation Inquiry', 'Dear Foundation Team,\n\nI would like to contribute to Keanu\'s Cancer Research Foundation. This cause is close to my heart, and I want to help fund groundbreaking research that brings hope to patients and families.\n\nPlease provide me with information on how to make a donation and any specific research projects currently in need of funding.\n\nThank you for the incredible work you do.');
+            });
+
+            document.getElementById('donate-orphanage-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🏠 Children\'s Sanctuary Donation', 'Dear Children\'s Sanctuary Team,\n\nI would like to support the orphanage initiative and help provide safe homes, education, and hope to children in need.\n\nPlease let me know how I can contribute to providing meals, books, and caring support for these deserving children.\n\nThank you for making such a positive impact.');
+            });
+
+            document.getElementById('volunteer-orphanage-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('👥 Volunteer Application - Children\'s Sanctuary', 'Dear Volunteer Coordinator,\n\nI would like to volunteer my time to help children at the sanctuary. I am passionate about making a difference in young lives and would appreciate the opportunity to contribute.\n\nPlease let me know about available volunteer opportunities and any requirements.\n\nThank you for considering my application.');
+            });
+
+            document.getElementById('donate-mental-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🧠 Mental Health Initiative Support', 'Dear Mental Health Team,\n\nI want to support the mental health initiative and help provide resources to those in crisis. Mental health awareness is crucial, and I believe in breaking the stigma.\n\nPlease provide information on how I can contribute to this important cause.\n\nThank you for your compassionate work.');
+            });
+
+            document.getElementById('volunteer-mental-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🤝 Mental Health Support Volunteer', 'Dear Support Team,\n\nI would like to volunteer for the mental health initiative. I am committed to helping those in need and supporting the mission to save lives through compassionate care.\n\nPlease let me know how I can get involved and make a difference.\n\nThank you for your important work.');
+            });
+
+            document.getElementById('donate-environment-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🌍 Environmental Conservation Donation', 'Dear Earth Guardians Team,\n\nI would like to contribute to environmental conservation efforts and help preserve our planet\'s natural beauty for future generations.\n\nPlease provide information about current reforestation and wildlife conservation projects that need support.\n\nThank you for protecting our Earth.');
+            });
+
+            document.getElementById('volunteer-environment-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🌱 Environmental Action Volunteer', 'Dear Conservation Team,\n\nI want to take action for our environment and volunteer for conservation projects. I am passionate about protecting endangered ecosystems and wildlife.\n\nPlease let me know about volunteer opportunities in my area.\n\nThank you for your environmental stewardship.');
+            });
+
+            document.getElementById('donate-motorcycle-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🏍️ Ride Safe Foundation Donation', 'Dear Ride Safe Team,\n\nInspired by the mission to promote motorcycle safety, I would like to contribute to providing safety gear and education to riders who need it most.\n\nPlease let me know how I can support this important safety initiative.\n\nThank you for keeping riders safe.');
+            });
+
+            document.getElementById('volunteer-motorcycle-btn')?.addEventListener('click', () => {
+                appState.createMailtoLink('🛡️ Motorcycle Safety Education Volunteer', 'Dear Safety Education Team,\n\nI would like to volunteer for the motorcycle safety education program. I believe in promoting safe riding practices and want to help educate fellow riders.\n\nPlease provide information about volunteer opportunities and training.\n\nThank you for your safety advocacy.');
+            });
+
+            // Download card functionality
+            document.getElementById('download-card-btn')?.addEventListener('click', (e) => {
+                const button = e.currentTarget;
+                const originalText = button.innerHTML;
+                button.innerHTML = '<div class="loading-spinner"></div><span class="ml-2">Generating...</span>';
+                button.disabled = true;
+                const card = document.querySelector('.membership-card');
+
+                html2canvas(card, { backgroundColor: null, scale: 2, useCORS: true }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `LionsGate_VIP_Card_${appState.get('memberId')}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }).catch(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                });
+            });
+
+            // QR Code generation
+            const qrContainer = document.getElementById('qr-code-small');
+            if (qrContainer && typeof QRCode !== 'undefined') {
+                QRCode.toCanvas(qrContainer, `VIP_ID:${appState.get('memberId')}`, { width: 32, height: 32, margin: 0 });
+            }
+
+            // Modal functionality
+            document.querySelectorAll('.modal [data-close-modal]').forEach(el => {
+                el.addEventListener('click', () => appState.hideModal(el.closest('.modal')));
+            });
+
+            // Enhanced loading sequence
+            setTimeout(() => {
+                document.getElementById('loading-screen')?.style.setProperty('opacity', '0');
+                document.getElementById('main-content')?.style.setProperty('opacity', '1');
+                setTimeout(() => {
+                    document.getElementById('loading-screen')?.remove();
+                    appState.showModal(document.getElementById('upgrade-modal'));
+                    liveFeedGenerator.start();
+                }, 500);
+            }, 2000);
+
+            // Floating Action Button functionality
+            const fabMain = document.getElementById('fab-main');
+            const fabMenu = document.getElementById('fab-menu');
+            let fabExpanded = false;
+
+            fabMain?.addEventListener('click', () => {
+                fabExpanded = !fabExpanded;
+                if (fabExpanded) {
+                    fabMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    fabMenu.classList.add('opacity-100');
+                    fabMain.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>';
+                } else {
+                    fabMenu.classList.add('opacity-0', 'pointer-events-none');
+                    fabMenu.classList.remove('opacity-100');
+                    fabMain.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>';
+                }
+            });
+
+            // FAB menu actions
+            document.getElementById('fab-support')?.addEventListener('click', () => {
+                appState.createMailtoLink('VIP Portal Support Request', 'Hello Support Team,\n\nI need assistance with my VIP account.\n\nPlease contact me at your earliest convenience.\n\nThank you.');
+            });
+
+            document.getElementById('fab-reactivate')?.addEventListener('click', () => {
+                appState.showModal(document.getElementById('account-status-modal'));
+            });
+
+            document.getElementById('fab-volunteer')?.addEventListener('click', () => {
+                // Switch to volunteer page
+                document.querySelectorAll('.nav-btn').forEach(b => {
+                    b.classList.remove('border-gold');
+                    b.classList.add('border-transparent');
+                });
+                document.querySelector('.nav-btn[data-page="volunteer"]')?.classList.add('border-gold');
+                document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+                document.getElementById('volunteer-page')?.classList.remove('hidden');
+            });
+
+            // Modal from reactivate button
+            document.getElementById('reactivate-from-modal')?.addEventListener('click', () => {
+                appState.hideModal(document.getElementById('account-status-modal'));
+                appState.createMailtoLink('URGENT: Account Reactivation Request', 'Hello Support Team,\n\nI would like to reactivate my VIP account immediately. Please process this request as soon as possible.\n\nI am ready to complete any necessary steps to restore my full VIP benefits.\n\nThank you for your prompt assistance.');
+            });
+
+            // Toast notification system
+            const toastContainer = document.getElementById('toast-container');
+            
+            function showToast(message, type = 'info', duration = 5000) {
+                const toast = document.createElement('div');
+                const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+                
+                toast.className = `${bgColor} text-white px-4 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 max-w-xs`;
+                toast.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm">${message}</p>
+                        <button class="ml-3 text-white hover:text-gray-200" onclick="this.parentElement.parentElement.remove()">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                // Animate in
+                setTimeout(() => {
+                    toast.classList.remove('translate-x-full');
+                }, 100);
+                
+                // Auto remove
+                setTimeout(() => {
+                    toast.classList.add('translate-x-full');
+                    setTimeout(() => toast.remove(), 300);
+                }, duration);
+            }
+
+            // Error handling for buttons
+            function handleButtonAction(action, successMessage) {
+                try {
+                    action();
+                    showToast(successMessage, 'success');
+                } catch (error) {
+                    console.error('Button action failed:', error);
+                    showToast('Something went wrong. Please try again.', 'error');
+                }
+            }
+
+            // Enhanced button interactions with feedback
+            document.querySelectorAll('button[id*="donate"], button[id*="volunteer"]').forEach(btn => {
+                const originalHandler = btn.onclick;
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const buttonText = btn.textContent.trim();
+                    handleButtonAction(
+                        () => {
+                            if (originalHandler) originalHandler.call(btn, e);
+                        },
+                        `Thank you! Your ${buttonText.toLowerCase()} request has been sent.`
+                    );
+                });
+            });
+
+            // Auto-show account status modal on page interaction
+            let interactionCount = 0;
+            document.addEventListener('click', () => {
+                interactionCount++;
+                if (interactionCount === 5) {
+                    setTimeout(() => {
+                        appState.showModal(document.getElementById('account-status-modal'));
+                    }, 1000);
+                }
+            });
+
+            // Responsive improvements
+            function handleResize() {
+                const isMobile = window.innerWidth < 768;
+                const fabMenu = document.getElementById('floating-menu');
+                
+                if (isMobile) {
+                    fabMenu?.classList.add('bottom-4', 'right-4');
+                    fabMenu?.classList.remove('bottom-6', 'right-6');
+                } else {
+                    fabMenu?.classList.remove('bottom-4', 'right-4');
+                    fabMenu?.classList.add('bottom-6', 'right-6');
+                }
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize(); // Initial call
+
+            // Progressive Web App features
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {
+                    // Service worker registration failed, but app continues to work
+                });
+            }
+
+            // Performance monitoring
+            window.addEventListener('load', () => {
+                const loadTime = performance.now();
+                console.log(`VIP Portal loaded in ${Math.round(loadTime)}ms`);
+                
+                // Show success toast after load
+                setTimeout(() => {
+                    showToast('Welcome to your VIP Portal, Joan!', 'success');
+                }, 3000);
+            });
+
+            // Dark mode support
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+                if (event.matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            });
+
+            // Keyboard navigation support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    // Close any open modals
+                    document.querySelectorAll('.modal.active').forEach(modal => {
+                        appState.hideModal(modal);
+                    });
+                    
+                    // Close FAB menu if open
+                    if (fabExpanded) {
+                        fabMain.click();
+                    }
+                }
+            });
+
+            // Smooth scrolling for internal links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Image lazy loading for better performance
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+
+            // Disney Experience functionality
+            let disneyAction = '';
+            document.getElementById('accept-disney-btn')?.addEventListener('click', () => {
+                disneyAction = 'accept';
+                document.getElementById('disney-modal-title').textContent = 'Accept Disney Experience';
+                document.getElementById('disney-modal-message').textContent = 'Are you sure you want to accept this Disney Land VIP Experience invitation for you and your family members?';
+                appState.showModal(document.getElementById('disney-confirmation-modal'));
+            });
+
+            document.getElementById('decline-disney-btn')?.addEventListener('click', () => {
+                disneyAction = 'decline';
+                document.getElementById('disney-modal-title').textContent = 'Decline Disney Experience';
+                document.getElementById('disney-modal-message').textContent = 'Are you sure you want to decline this Disney Land VIP Experience invitation?';
+                appState.showModal(document.getElementById('disney-confirmation-modal'));
+            });
+
+            document.getElementById('disney-modal-confirm')?.addEventListener('click', () => {
+                appState.hideModal(document.getElementById('disney-confirmation-modal'));
+                
+                if (disneyAction === 'accept') {
+                    // Show success status
+                    document.getElementById('family-status').classList.remove('hidden');
+                    document.getElementById('disney-badge').classList.remove('hidden');
+                    
+                    // Store family members
+                    const familyMembers = ['Abigail Brooklyn Himes', 'Steven Thomas Luiser'];
+                    localStorage.setItem('disneyFamilyMembers', JSON.stringify(familyMembers));
+                    localStorage.setItem('disneyStatus', 'confirmed');
+                    
+                    showToast('🎉 Disney Land Experience confirmed! Family members added successfully.', 'success');
+                } else {
+                    showToast('Disney Land Experience invitation declined.', 'info');
+                }
+            });
+
+            // Chat Support functionality
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatWidget = document.getElementById('chat-widget');
+            let chatExpanded = false;
+
+            chatToggle?.addEventListener('click', () => {
+                chatExpanded = !chatExpanded;
+                if (chatExpanded) {
+                    chatWidget.classList.remove('opacity-0', 'pointer-events-none');
+                    chatWidget.classList.add('opacity-100');
+                } else {
+                    chatWidget.classList.add('opacity-0', 'pointer-events-none');
+                    chatWidget.classList.remove('opacity-100');
+                }
+            });
+
+            // Chat option handler
+            window.handleChatOption = function(option) {
+                const responses = {
+                    account: 'For account-related issues, please contact our VIP support team at org.lionsgate@gmail.com or use the contact support button in the header.',
+                    disney: 'The Disney Land VIP Experience includes exclusive meet & greets with Hollywood stars, priority access to attractions, and special dining experiences. Contact org.lionsgate@gmail.com for more details.',
+                    volunteer: 'Thank you for your interest in volunteering! Please visit the Volunteer Hub section to explore available opportunities and submit your application.',
+                    general: 'For general support inquiries, please email us at org.lionsgate@gmail.com with your question and member details. Our team will respond within 24 hours.'
+                };
+                
+                showToast(responses[option] || 'Thank you for contacting support!', 'info', 8000);
+                chatToggle.click(); // Close chat
+            };
+
+            // Form submission functionality
+            let currentFormType = '';
+            
+            // Replace all donate/volunteer buttons with form functionality
+            function openFormModal(formType, title) {
+                currentFormType = formType;
+                document.getElementById('form-modal-title').textContent = title;
+                appState.showModal(document.getElementById('form-modal'));
+            }
+
+            // Update all volunteer/donate buttons to use forms
+            document.getElementById('donate-cancer-btn').onclick = () => openFormModal('cancer-donate', '💝 Cancer Research Donation Form');
+            document.getElementById('donate-orphanage-btn').onclick = () => openFormModal('orphanage-donate', '🎒 Children\'s Sanctuary Donation Form');
+            document.getElementById('volunteer-orphanage-btn').onclick = () => openFormModal('orphanage-volunteer', '👥 Children\'s Sanctuary Volunteer Form');
+            document.getElementById('donate-mental-btn').onclick = () => openFormModal('mental-donate', '🧡 Mental Health Initiative Donation Form');
+            document.getElementById('volunteer-mental-btn').onclick = () => openFormModal('mental-volunteer', '🤝 Mental Health Support Volunteer Form');
+            document.getElementById('donate-environment-btn').onclick = () => openFormModal('environment-donate', '🌍 Environmental Conservation Donation Form');
+            document.getElementById('volunteer-environment-btn').onclick = () => openFormModal('environment-volunteer', '🌱 Environmental Action Volunteer Form');
+            document.getElementById('donate-motorcycle-btn').onclick = () => openFormModal('motorcycle-donate', '🏍️ Ride Safe Foundation Donation Form');
+            document.getElementById('volunteer-motorcycle-btn').onclick = () => openFormModal('motorcycle-volunteer', '🛡️ Motorcycle Safety Education Volunteer Form');
+
+            // Form submission handler
+            document.getElementById('submission-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Generate random 6-digit confirmation code
+                const confirmationCode = Math.floor(100000 + Math.random() * 900000).toString();
+                document.getElementById('confirmation-code').textContent = confirmationCode;
+                
+                // Hide form modal and show confirmation
+                appState.hideModal(document.getElementById('form-modal'));
+                appState.showModal(document.getElementById('confirmation-modal'));
+                
+                // Store submission details
+                const formData = new FormData(e.target);
+                const submissionData = {
+                    type: currentFormType,
+                    code: confirmationCode,
+                    name: formData.get('name') || 'Not provided',
+                    email: formData.get('email') || 'Not provided',
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Store in localStorage for persistence
+                const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+                submissions.push(submissionData);
+                localStorage.setItem('submissions', JSON.stringify(submissions));
+                
+                showToast(`Form submitted successfully! Code: ${confirmationCode}`, 'success');
+            });
+
+            // Email confirmation handler
+            document.getElementById('email-confirmation')?.addEventListener('click', () => {
+                const confirmationCode = document.getElementById('confirmation-code').textContent;
+                const subject = `Form Submission Confirmation - Code: ${confirmationCode}`;
+                const body = `Hello Support Team,
+
+I have successfully submitted a ${currentFormType} form through the VIP Portal.
+
+Confirmation Code: ${confirmationCode}
+Submission Type: ${currentFormType}
+Date: ${new Date().toLocaleString()}
+
+Please process my request at your earliest convenience.
+
+Best regards,
+${appState.get('memberName')}
+Member ID: ${appState.get('memberId')}`;
+
+                appState.createMailtoLink(subject, body, 'org.lionsgate@gmail.com');
+            });
+
+            // Update live feed with more realistic content using provided images
+            const enhancedLiveFeedGenerator = {
+                topics: {
+                    keanu: { 
+                        sources: ["Keanu_Updates", "DailyReeves", "MatrixNews"], 
+                        templates: [
+                            "🎬 Keanu Reeves spotted on set of upcoming thriller 'BRZRKR'. Production looking incredible!",
+                            "💝 Keanu's latest charitable donation reaches new milestone - true Hollywood hero!",
+                            "🏍️ New Arch Motorcycle designs revealed - Keanu's passion project continues to innovate."
+                        ], 
+                        images: [
+                            "https://pfst.cf2.poecdn.net/base/image/f18d08a061f0acb76e01599d5c522544e297f2ba0bd77e411a2c307c14ede636?w=183&h=275",
+                            "https://pfst.cf2.poecdn.net/base/image/5f457b1cd574c82a8d1b74da998eb94688180e7f1452b2bd2591ecbf73a50e09?w=225&h=225",
+                            "https://pfst.cf2.poecdn.net/base/image/0a7b1359421fdc299ac768f00c564bfd80244a4a741db979a5e7f02874e5908b?w=316&h=160"
+                        ] 
+                    },
+                    johnwick: { 
+                        sources: ["WickUniverse", "ActionCinema", "LionsGateOfficial"], 
+                        templates: [
+                            "🔥 John Wick franchise continues to dominate box office - Chapter 5 announcement imminent!",
+                            "⚔️ Behind the scenes: How they choreographed the most intense action sequences ever filmed.",
+                            "🏨 Continental Hotel series greenlit - expanding the Wick universe like never before!"
+                        ], 
+                        images: [
+                            "https://pfst.cf2.poecdn.net/base/image/64a0c66fb37d71574a4ab992f08e3d96cea9cc126149cf1523b9ca88c3a8194b?w=201&h=251",
+                            "https://pfst.cf2.poecdn.net/base/image/0a7b1359421fdc299ac768f00c564bfd80244a4a741db979a5e7f02874e5908b?w=316&h=160",
+                            "https://pfst.cf2.poecdn.net/base/image/5f457b1cd574c82a8d1b74da998eb94688180e7f1452b2bd2591ecbf73a50e09?w=225&h=225"
+                        ] 
+                    },
+                    lionsgate: { 
+                        sources: ["LionsGate", "HollywoodTrade", "StudioNews"], 
+                        templates: [
+                            "🦁 Lions Gate Films announces groundbreaking slate for 2025 - blockbusters incoming!",
+                            "📈 Studio reaches new heights with innovative storytelling and cutting-edge technology.",
+                            "🎭 Exclusive partnerships bring Hollywood's biggest stars to unprecedented projects."
+                        ], 
+                        images: [
+                            "https://pfst.cf2.poecdn.net/base/image/e34394965f42fb4d47455f4f265bd825e596dd7a826aa30fae72bf76f2d568a0?w=275&h=183",
+                            "https://pfst.cf2.poecdn.net/base/image/96336c18956a567dc830144e5a985f088a599644a94ecbf181bae208fa7f8ea8?w=1024&h=1024",
+                            "https://pfst.cf2.poecdn.net/base/image/6925e94e0b8903b17d6ee88caa0700f088c7cceba1767fd8240b793bef2ab1c6?w=1024&h=1536"
+                        ] 
+                    },
+                    disney: {
+                        sources: ["DisneyVIP", "ExclusiveExperiences", "HollywoodMeetGreets"],
+                        templates: [
+                            "🏰 Disney Land VIP experiences now include exclusive Hollywood star meet & greets!",
+                            "✨ Behind the magic: How Disney creates unforgettable memories for VIP guests.",
+                            "🎪 New exclusive Disney experiences launching - limited spots available for VIP members!"
+                        ],
+                        images: [
+                            "https://pfst.cf2.poecdn.net/base/image/940f661ba8fdc3dbc56148407f2648031337fe9fd44521c1b90d4ad053de426a?w=275&h=183",
+                            "https://pfst.cf2.poecdn.net/base/image/8130c2a4dd329e18029b6ccdcbf85930c3fa2721e4e1c9b411eba51fad5dc3ad?w=275&h=183",
+                            "https://pfst.cf2.poecdn.net/base/image/940f661ba8fdc3dbc56148407f2648031337fe9fd44521c1b90d4ad053de426a?w=275&h=183"
+                        ]
+                    }
+                },
+                getRandomElement(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+                generatePost() {
+                    const topicKey = this.getRandomElement(Object.keys(this.topics));
+                    const topic = this.topics[topicKey];
+                    const timeOptions = ['1h ago', '3h ago', '6h ago', '12h ago', '1d ago'];
+                    return { 
+                        source: this.getRandomElement(topic.sources), 
+                        text: this.getRandomElement(topic.templates), 
+                        image: this.getRandomElement(topic.images), 
+                        time: this.getRandomElement(timeOptions)
+                    };
+                },
+                createPostElement(post) {
+                    const el = document.createElement('div');
+                    el.className = 'bg-white/5 rounded-lg p-4 animate-fade-in border border-white/10 hover:bg-white/10 transition-all';
+                    el.innerHTML = `
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <img src="${post.image}" alt="Profile picture for ${post.source}" class="w-10 h-10 rounded-full mr-3 object-cover border-2 border-gold/30" loading="lazy">
+                                <span class="text-gold font-bold text-sm">${post.source}</span>
+                            </div>
+                            <span class="text-white/60 text-xs">${post.time}</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-3 leading-relaxed">${post.text}</p>
+                        <img src="${post.image}" alt="Image related to the post" class="w-full h-48 object-cover rounded-lg shadow-lg" loading="lazy">
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/10">
+                            <div class="flex space-x-4 text-white/60 text-xs">
+                                <span class="flex items-center"><span class="mr-1">👍</span> ${Math.floor(Math.random() * 500) + 50}</span>
+                                <span class="flex items-center"><span class="mr-1">💬</span> ${Math.floor(Math.random() * 50) + 5}</span>
+                                <span class="flex items-center"><span class="mr-1">🔄</span> ${Math.floor(Math.random() * 100) + 10}</span>
+                            </div>
+                        </div>`;
+                    return el;
+                }
+            };
+
+            // Replace the original live feed generator
+            const container = document.getElementById('live-feed-container');
+            if (container) {
+                // Clear and add enhanced posts
+                container.innerHTML = '';
+                for (let i = 0; i < 10; i++) {
+                    const post = enhancedLiveFeedGenerator.generatePost();
+                    const postElement = enhancedLiveFeedGenerator.createPostElement(post);
+                    container.appendChild(postElement);
+                }
+            }
+
+            // Check and restore Disney status on load
+            const disneyStatus = localStorage.getItem('disneyStatus');
+            if (disneyStatus === 'confirmed') {
+                document.getElementById('family-status').classList.remove('hidden');
+                document.getElementById('disney-badge').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
